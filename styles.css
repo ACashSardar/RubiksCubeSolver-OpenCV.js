@@ -1,0 +1,99 @@
+      body {
+          font-family: sans-serif;
+          background: #222;
+          color: white;
+      }
+      h2{
+        color: lightblue;
+      }
+      .main-container {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+      }
+
+      .video-container {
+          position: relative;
+          margin: 10px;
+      }
+
+      canvas {
+          border: 2px solid #555;
+          border-radius: 8px;
+          max-width: 100%;
+      }
+
+      .controls {
+          margin: 5px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: left;
+          align-items: center;
+      }
+
+      .color-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 52px);
+          gap: 2px;
+          padding: 5px;
+      }
+
+      .cell {
+          width: 50px;
+          height: 50px;
+          border: 1px solid #fff;
+      }
+
+      .single-face-container{
+          display: grid;
+          grid-template-columns: repeat(3, 52px);
+          gap: 5px;
+          margin: 10px;
+          padding: 5px;
+          border: 1px solid white;
+      }
+
+      .heading-plus-face-container {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+      }
+      .preview-container{
+        margin: 5px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .preview-container img{
+        width: 160px;
+        height: 160px;
+      }
+
+      #scannedFacesContainer {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+      }
+
+      #scanBtn,
+      #solveBtn,
+      #rotateBtn,
+      #flipBtn,
+      #saveBtn,
+      #deleteBtn
+       {
+          padding: 10px 10px;
+          font-size: 16px;
+          margin:5px;
+          margin-top: 3px;
+          min-width: 80px;
+      }
+
+    #stepsToPerformContainer{
+        text-align: center;
+    }

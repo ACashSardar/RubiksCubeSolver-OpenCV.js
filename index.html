@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <title>OpenCV.js Rubik's Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <div>
+        <div class="video-container">
+          <h2>Rubik's Cube solver - ROUX</h2>
+          <p id="status">Loading OpenCV.js...</p>
+          <video id="videoInput" width="400" height="300" hidden></video>
+          <canvas id="canvasOutput" width="400" height="300"></canvas>
+        </div>
+      </div>
+
+      <div>
+        <div class="preview-container">
+          <div>
+            <h3>Live</h3>
+            <div class="color-grid" id="detectedGrid">
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+            </div>
+          </div>
+          <div>
+            <h3>Preview</h3>
+            <div class="color-grid" id="previewGrid">
+              <img
+                src="https://i.guim.co.uk/img/media/af8ee7ce17c44bfe5672bdd496ada5c0d2305780/0_261_3386_2031/master/3386.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=44ecf20ed1fd69cf7608795abf8e83bb"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="scanBtn">Capture</button>
+          <button id="deleteBtn">Delete</button>
+          <button id="saveBtn">Save</button>
+        </div>
+        <div class="controls">
+          <button id="flipBtn">H-Flip</button>
+          <button id="rotateBtn">Rotate</button>
+          <button id="solveBtn">Solve</button>
+        </div>
+      </div>
+    </div>
+    <div id="scannedFacesContainer"></div>
+    <div id="stepsToPerformContainer"></div>
+
+    <script src="https://docs.opencv.org/4.x/opencv.js"></script>
+    <script type="module" src="./scanner.js"></script>
+  </body>
+</html>
