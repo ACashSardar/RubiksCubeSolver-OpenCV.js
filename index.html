@@ -8,10 +8,10 @@
     <div class="main-container">
       <div>
         <div class="video-container">
-          <h2>Rubik's Cube solver - ROUX</h2>
+          <h2>Rubik's cube solver - ROUX</h2>
           <p id="status">Loading OpenCV.js...</p>
-          <video id="videoInput" width="400" height="300" hidden></video>
-          <canvas id="canvasOutput" width="400" height="300"></canvas>
+          <video id="videoInput" width="400" height="400" hidden></video>
+          <canvas id="canvasOutput" width="400" height="400"></canvas>
         </div>
       </div>
 
@@ -35,7 +35,7 @@
             <h3>Preview</h3>
             <div class="color-grid" id="previewGrid">
               <img
-                src="https://i.guim.co.uk/img/media/af8ee7ce17c44bfe5672bdd496ada5c0d2305780/0_261_3386_2031/master/3386.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=44ecf20ed1fd69cf7608795abf8e83bb"
+                src="https://imgs.search.brave.com/fYG86zTeBZxYeG8K6TqkOY46MqLWe8ekZS3QKjQaA30/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9vbmxp/bmVjYW1zY2FubmVy/LmNvbS9pbWFnZXMv/b3JpZ2luYWwuc3Zn"
                 alt=""
               />
             </div>
@@ -43,20 +43,20 @@
         </div>
         <div class="controls">
           <button id="scanBtn">Capture</button>
-          <button id="deleteBtn">Delete</button>
+          <button id="rotateBtn">Rotate</button>
           <button id="saveBtn">Save</button>
         </div>
         <div class="controls">
-          <button id="flipBtn">H-Flip</button>
-          <button id="rotateBtn">Rotate</button>
+          <button id="deleteBtn">Delete</button>
+          <button id="restartBtn">Restart</button>
           <button id="solveBtn">Solve</button>
         </div>
       </div>
     </div>
     <div id="scannedFacesContainer"></div>
     <div id="stepsToPerformContainer"></div>
-
     <script src="https://docs.opencv.org/4.x/opencv.js"></script>
     <script type="module" src="./scanner.js"></script>
+    <footer>Created by Akash Sardar, 2025</footer>
   </body>
 </html>

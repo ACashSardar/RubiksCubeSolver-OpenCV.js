@@ -1,0 +1,284 @@
+[
+    [
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        },
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        }
+    ],
+    [
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        },
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        }
+    ],
+    [
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        }
+    ],
+    [
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        },
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        }
+    ],
+    [
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "Red",
+            "hex": "#FF0000",
+            "cubeCode": "R"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        }
+    ],
+    [
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "Blue",
+            "hex": "#0000FF",
+            "cubeCode": "B"
+        },
+        {
+            "name": "Orange",
+            "hex": "#FF8C00",
+            "cubeCode": "O"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Yellow",
+            "hex": "#FFFF00",
+            "cubeCode": "Y"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "Green",
+            "hex": "#00FF00",
+            "cubeCode": "G"
+        },
+        {
+            "name": "White",
+            "hex": "#FFFFFF",
+            "cubeCode": "W"
+        }
+    ]
+]

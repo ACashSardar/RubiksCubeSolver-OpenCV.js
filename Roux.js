@@ -445,7 +445,7 @@ class Roux {
       this.moveExecutor(cube, mv);
     }
 
-    const jPermAlgo = "R U R' F' R U R' U' R' F R R U' R' ";
+    const jPermAlgo = this.algoMap["JPERM"] + " ";
     moves += jPermAlgo;
     this.moveExecutor(cube, jPermAlgo);
 
@@ -665,14 +665,14 @@ class Roux {
     this.listOfLogs.push("Last 4 Edges Permutations: " + lastMoves);
   }
 
-  solve(cube) {
+  async solve(cube) {
     this.FirstBlock(cube);
     this.SecondBlock(cube);
     this.CMLL(cube);
     this.LSE(cube);
     if (cube.isSolved()) {
       this.listOfLogs.push(
-        "CONGRATULATIONS!! CUBE IS SOLVED IN " +
+        "CONGRATULATIONS 🎉 The cube was solved in " +
           this.totalMoveCount +
           " MOVES.",
       );

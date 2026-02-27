@@ -1,19 +1,22 @@
 import Cube from "./Cube.js";
 import Roux from "./Roux.js";
 
+let faceIdx = 0,
+  src = null,
+  hsv = null,
+  cap = null,
+  stream = null,
+  preview = [],
+  listOfFaces = [],
+  canCapture = false;
+let facesName = ["FRONT", "RIGHT", "BACK", "LEFT", "TOP", "BOTTOM"];
 let video = document.getElementById("videoInput");
-let canvasFrame = document.getElementById("canvasOutput");
-let ctx = canvasFrame.getContext("2d");
-let stream = null;
-let listOfFaces = [];
-let preview = [];
-let canCapture = false;
 let status = document.getElementById("status");
 let scanBtn = document.getElementById("scanBtn");
 let saveBtn = document.getElementById("saveBtn");
 let deleteBtn = document.getElementById("deleteBtn");
 let rotateBtn = document.getElementById("rotateBtn");
-let flipBtn = document.getElementById("flipBtn");
+let restartBtn = document.getElementById("restartBtn");
 let solveBtn = document.getElementById("solveBtn");
 let scannedFacesContainer = document.getElementById("scannedFacesContainer");
 let stepsToPerformContainer = document.getElementById(
@@ -21,7 +24,7 @@ let stepsToPerformContainer = document.getElementById(
 );
 
 function onOpenCvReady() {
-  status.innerText = `Cube scanner is scanning ${facesName[faceIdx]} Face`;
+  status.innerText = `Cube scanner is scanning the ${facesName[faceIdx]} Face`;
   startCamera();
 }
 
@@ -51,10 +54,14 @@ function classifyColor(h, s, v) {
   return { name: "Unknown", hex: "#333", cubeCode: "_" };
 }
 
+function initOpenCV() {
+  src = new cv.Mat(video.height, video.width, cv.CV_8UC4);
+  hsv = new cv.Mat();
+  cap = new cv.VideoCapture(video);
+}
+
 async function render() {
-  let src = new cv.Mat(video.height, video.width, cv.CV_8UC4);
-  let hsv = new cv.Mat();
-  let cap = new cv.VideoCapture(video);
+  if (!src) initOpenCV();
   const cells = document.querySelectorAll(".cell");
   try {
     cap.read(src);
@@ -81,8 +88,8 @@ async function render() {
         currentFaceData.push(color);
 
         // Draw UI Boxes on the src frame
-        let p1 = new cv.Point(x - 25, y - 25);
-        let p2 = new cv.Point(x + 25, y + 25);
+        let p1 = new cv.Point(x - 5, y - 5);
+        let p2 = new cv.Point(x + 5, y + 5);
         cv.rectangle(src, p1, p2, [255, 255, 255, 255], 2);
       }
     }
@@ -105,52 +112,9 @@ async function render() {
 async function processVideo() {
   while (true) {
     await render();
-    await new Promise((res) => setTimeout(res, 100));
+    await new Promise((res) => setTimeout(res, 10));
   }
 }
-
-let faceIdx = 0;
-const facesName = ["FRONT", "RIGHT", "BACK", "LEFT", "TOP", "BOTTOM"];
-
-scanBtn.onclick = async () => {
-  canCapture = true;
-  await new Promise((res) => setTimeout(res, 50));
-  render();
-  renderPreveiw();
-  canCapture = false;
-};
-
-saveBtn.onclick = () => {
-  if (listOfFaces.length >= 6) {
-    return;
-  }
-  if (preview) listOfFaces.push(preview);
-  const headingPlusFaceContainer = document.createElement("div");
-  headingPlusFaceContainer.classList.add("heading-plus-face-container");
-  const heading = document.createElement("h");
-  heading.textContent = facesName[faceIdx];
-  headingPlusFaceContainer.appendChild(heading);
-  const face = document.createElement("div");
-  face.classList.add("single-face-container");
-  for (let i = 0; i < 9; i++) {
-    let cell = document.createElement("div");
-    cell.classList.add("cell");
-    cell.style.backgroundColor = listOfFaces[faceIdx][i].hex;
-    face.appendChild(cell);
-  }
-  headingPlusFaceContainer.append(face);
-  scannedFacesContainer.append(headingPlusFaceContainer);
-  faceIdx++;
-  status.innerText =
-    faceIdx < 6
-      ? `Cube scanner is scanning ${facesName[faceIdx]} Face`
-      : "Scanning completed for all the faces.";
-  resetPreveiw();
-};
-
-deleteBtn.onclick = () => {
-  resetPreveiw();
-};
 
 function renderPreveiw() {
   let previewGrid = document.getElementById("previewGrid");
@@ -167,18 +131,11 @@ function resetPreveiw() {
   let previewGrid = document.getElementById("previewGrid");
   let dummyImg = document.createElement("img");
   dummyImg.src =
-    "https://i.guim.co.uk/img/media/af8ee7ce17c44bfe5672bdd496ada5c0d2305780/0_261_3386_2031/master/3386.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=44ecf20ed1fd69cf7608795abf8e83bb";
+    "https://imgs.search.brave.com/fYG86zTeBZxYeG8K6TqkOY46MqLWe8ekZS3QKjQaA30/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9vbmxp/bmVjYW1zY2FubmVy/LmNvbS9pbWFnZXMv/b3JpZ2luYWwuc3Zn";
   previewGrid.innerHTML = "";
   previewGrid.append(dummyImg);
   preview = null;
 }
-
-rotateBtn.onclick = () => {
-  if (!preview) return;
-  transpose();
-  horizontalFlip();
-  renderPreveiw();
-};
 
 function transpose() {
   let mat = convert1Dto2D(preview);
@@ -230,14 +187,357 @@ function convert2Dto1D(mat) {
   return arr;
 }
 
-flipBtn.onclick = () => {
+scanBtn.onclick = async () => {
+  canCapture = true;
+  await new Promise((res) => setTimeout(res, 50));
+  render();
+  renderPreveiw();
+  canCapture = false;
+};
+
+saveBtn.onclick = () => {
+  if (listOfFaces.length >= 6) {
+    return;
+  }
+  if (preview) listOfFaces.push(preview);
+  const headingPlusFaceContainer = document.createElement("div");
+  headingPlusFaceContainer.classList.add("heading-plus-face-container");
+  const heading = document.createElement("h");
+  heading.textContent = facesName[faceIdx];
+  headingPlusFaceContainer.appendChild(heading);
+  const face = document.createElement("div");
+  face.classList.add("single-face-container");
+  for (let i = 0; i < 9; i++) {
+    let cell = document.createElement("div");
+    cell.classList.add("cell");
+    cell.style.backgroundColor = listOfFaces[faceIdx][i].hex;
+    face.appendChild(cell);
+  }
+  headingPlusFaceContainer.append(face);
+  scannedFacesContainer.append(headingPlusFaceContainer);
+  faceIdx++;
+  status.innerText =
+    faceIdx < 6
+      ? `Cube scanner is scanning ${facesName[faceIdx]} Face`
+      : "Scanning completed for all the faces.";
+  resetPreveiw();
+};
+
+deleteBtn.onclick = () => {
+  resetPreveiw();
+};
+
+rotateBtn.onclick = () => {
   if (!preview) return;
+  transpose();
   horizontalFlip();
   renderPreveiw();
 };
 
-solveBtn.onclick = () => {
+restartBtn.onclick = () => {
+  resetPreveiw();
+  faceIdx = 0;
+  listOfFaces = [];
+  scannedFacesContainer.innerHTML = "";
+  stepsToPerformContainer.innerHTML = "";
+  status.innerText = `Cube scanner is scanning the ${facesName[faceIdx]} Face`;
+};
+
+solveBtn.onclick = async () => {
+  stepsToPerformContainer.innerHTML =
+    "<h5>🧠🤓 Hold on, The Rubik's Cube Solver is thinking...</h5>";
+  await new Promise((res) => setTimeout(res, 100));
+  listOfFaces = [
+    [
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+    ],
+    [
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+    ],
+    [
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+    ],
+    [
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+    ],
+    [
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "Red",
+        hex: "#FF0000",
+        cubeCode: "R",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+    ],
+    [
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "Blue",
+        hex: "#0000FF",
+        cubeCode: "B",
+      },
+      {
+        name: "Orange",
+        hex: "#FF8C00",
+        cubeCode: "O",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Yellow",
+        hex: "#FFFF00",
+        cubeCode: "Y",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "Green",
+        hex: "#00FF00",
+        cubeCode: "G",
+      },
+      {
+        name: "White",
+        hex: "#FFFFFF",
+        cubeCode: "W",
+      },
+    ],
+  ];
   if (listOfFaces.length < 6) return;
+
+  // if (!KociembaValidator(listOfFaces)) {
+  //   stepsToPerformContainer.innerHTML = `<h2>INVALID CUBE INPUT</h2>`;
+  //   return;
+  // }
+
   let scrambledFaces = [];
   for (let fi = 0; fi < 6; fi++) {
     let arr = listOfFaces[fi].map((e) => e.cubeCode);
@@ -247,9 +547,9 @@ solveBtn.onclick = () => {
   let cube = new Cube();
   cube.resetCube();
   cube.scramble(scrambledFaces);
-
   let roux = new Roux(cube);
-  let listOfLogs = roux.solve(cube);
+  let listOfLogs = await roux.solve(cube);
+  stepsToPerformContainer.innerHTML = "";
   for (let lg of listOfLogs) {
     if (lg.includes("BLOCK") || lg.includes("CMLL") || lg.includes("LSE"))
       stepsToPerformContainer.innerHTML += `<h2>${lg}</h2>`;
@@ -258,3 +558,32 @@ solveBtn.onclick = () => {
 };
 
 onOpenCvReady();
+
+function KociembaValidator(listOfFaces) {
+  let cubeAsString = "";
+  // Index:            0      1      2      3      4      5
+  // Our order:        F1-F9, R1-R9, B1-B9, L1-L9, U1-U9, D1-D9
+  // Kociemba order:   U1-U9, R1-R9, F1-F9, D1-D9, L1-L9, B1-B9
+  let idxOrderForKociemba = [4, 1, 0, 5, 3, 2];
+  // for (let i = 0; i < 6; i++) {
+  //   let faceAsArray = listOfFaces[idxOrderForKociemba[i]];
+  //   for (let item of faceAsArray) cubeAsString += item.cubeCode;
+  // }
+  cubeAsString = "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB";
+  try {
+    const myCube = cubeJs.fromString(cubeAsString);
+    myCube.initSolver();
+    let status = myCube.solve();
+    return true;
+  } catch (e) {
+    console.log("INVALID CUBE", e);
+
+    return false;
+  }
+  return true;
+}
+
+// // GGGOOOGGGRRRGGGRRRBBBRRRBBBOOOBBBOOOWWWWWWWWWYYYYYYYYY
+// // OOWOORGRRGBYWRYRRORWYGGRYGGYBGYYBBYOBOWWBGWOBBWOGWYWBO
+// // WWWWWWWWWRRRGGGRRRGGGOOOGGGYYYYYYYYYOOOBBBOOOBBBRRRBBB
+// // UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB
