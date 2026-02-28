@@ -1,28 +1,50 @@
 body {
-  font-family: sans-serif;
+  font-family: Playfair Display;
   background: #222;
   color: white;
 }
-h2 {
+h2,
+h4 {
   color: lightblue;
 }
 .main-container {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
 }
 
 .video-container {
-  position: relative;
-  margin: 10px;
-  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
 }
 
 canvas {
   border: 2px solid white;
   max-width: 100%;
+}
+
+.detect-and-preview-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  align-items: center;
+  flex-direction: column;
+  min-height: 500px;
+  padding: 5px;
+}
+.preview-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+}
+
+#previewGrid img {
+  width: 160px;
+  height: 160px;
+  margin: 0;
+  padding: 0;
 }
 
 .controls {
@@ -61,18 +83,9 @@ canvas {
   justify-content: center;
   align-items: center;
 }
-.preview-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 5px;
-}
-.preview-container img {
-  width: 160px;
-  height: 164px;
-}
 
 #scannedFacesContainer {
+  margin-top: 20px;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -96,7 +109,9 @@ canvas {
 #stepsToPerformContainer {
   text-align: center;
 }
-
+button {
+  font-family: Playfair Display;
+}
 button:hover {
   background-color: grey;
   color: white;
@@ -107,4 +122,16 @@ footer {
   border-top: 1px solid white;
   padding-top: 25px;
   text-align: center;
+}
+
+@media screen and (max-width: 900px) {
+  body {
+    background-color: blue;
+  }
+  .video-container {
+    width: 100%;
+  }
+  .detect-and-preview-container {
+    width: 100%;
+  }
 }

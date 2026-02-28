@@ -3,53 +3,69 @@
   <head>
     <title>OpenCV.js Rubik's Scanner</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div class="main-container">
-      <div>
-        <div class="video-container">
+      <div class="video-container">
+        <div>
           <h2>Rubik's cube solver - ROUX</h2>
+          <hr />
           <p id="status">Loading OpenCV.js...</p>
-          <video id="videoInput" width="400" height="400" hidden></video>
-          <canvas id="canvasOutput" width="400" height="400"></canvas>
+          <video id="videoInput" width="380" height="380" hidden></video>
+          <canvas id="canvasOutput" width="380" height="380"></canvas>
         </div>
       </div>
 
-      <div>
-        <div class="preview-container">
-          <div>
-            <h3>Live</h3>
-            <div class="color-grid" id="detectedGrid">
-              <div class="cell"></div>
-              <div class="cell"></div>
-              <div class="cell"></div>
-              <div class="cell"></div>
-              <div class="cell"></div>
-              <div class="cell"></div>
-              <div class="cell"></div>
-              <div class="cell"></div>
-              <div class="cell"></div>
-            </div>
+      <div class="detect-and-preview-container">
+        <div>
+          <div class="color-grid" id="detectedGrid">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
           </div>
-          <div>
-            <h3>Preview</h3>
+          <div class="controls">
+            <button id="scanBtn">Capture</button>
+            <button id="restartBtn">Restart</button>
+            <button id="solveBtn">Solve</button>
+          </div>
+        </div>
+        <div>
+          <div class="preview-container">
             <div class="color-grid" id="previewGrid">
               <img
-                src="https://imgs.search.brave.com/fYG86zTeBZxYeG8K6TqkOY46MqLWe8ekZS3QKjQaA30/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9vbmxp/bmVjYW1zY2FubmVy/LmNvbS9pbWFnZXMv/b3JpZ2luYWwuc3Zn"
+                src="https://imgs.search.brave.com/XykIvwYigz7bg8UY0hCn9alZ74Lz9TIE8QR1miq7PZE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA2LzU3LzM3LzAx/LzM2MF9GXzY1NzM3/MDE1MF9wZE5lRzVw/akk5NzZaYXNWYktO/OVZxSDFyZm95a2RZ/VS5qcGc"
                 alt=""
               />
             </div>
+            <div>
+              <label>Scan order:</label>
+              <ol>
+                <li>Front</li>
+                <li>Right</li>
+                <li>Back</li>
+                <li>Left</li>
+                <li>Top</li>
+                <li>Bottom</li>
+              </ol>
+            </div>
           </div>
-        </div>
-        <div class="controls">
-          <button id="scanBtn">Capture</button>
-          <button id="rotateBtn">Rotate</button>
-          <button id="saveBtn">Save</button>
-        </div>
-        <div class="controls">
-          <button id="deleteBtn">Delete</button>
-          <button id="restartBtn">Restart</button>
-          <button id="solveBtn">Solve</button>
+          <div class="controls">
+            <button id="rotateBtn">Rotate</button>
+            <button id="deleteBtn">Delete</button>
+            <button id="saveBtn">Save</button>
+          </div>
         </div>
       </div>
     </div>

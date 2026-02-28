@@ -6,7 +6,7 @@ let faceIdx = 0,
   hsv = null,
   cap = null,
   stream = null,
-  preview = [],
+  preview = null,
   listOfFaces = [],
   canCapture = false;
 let facesName = ["FRONT", "RIGHT", "BACK", "LEFT", "TOP", "BOTTOM"];
@@ -131,7 +131,7 @@ function resetPreveiw() {
   let previewGrid = document.getElementById("previewGrid");
   let dummyImg = document.createElement("img");
   dummyImg.src =
-    "https://imgs.search.brave.com/fYG86zTeBZxYeG8K6TqkOY46MqLWe8ekZS3QKjQaA30/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9vbmxp/bmVjYW1zY2FubmVy/LmNvbS9pbWFnZXMv/b3JpZ2luYWwuc3Zn";
+    "https://imgs.search.brave.com/XykIvwYigz7bg8UY0hCn9alZ74Lz9TIE8QR1miq7PZE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA2LzU3LzM3LzAx/LzM2MF9GXzY1NzM3/MDE1MF9wZE5lRzVw/akk5NzZaYXNWYktO/OVZxSDFyZm95a2RZ/VS5qcGc";
   previewGrid.innerHTML = "";
   previewGrid.append(dummyImg);
   preview = null;
@@ -199,7 +199,8 @@ saveBtn.onclick = () => {
   if (listOfFaces.length >= 6) {
     return;
   }
-  if (preview) listOfFaces.push(preview);
+  if (!preview) return;
+  listOfFaces.push(preview);
   const headingPlusFaceContainer = document.createElement("div");
   headingPlusFaceContainer.classList.add("heading-plus-face-container");
   const heading = document.createElement("h");
