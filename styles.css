@@ -18,6 +18,7 @@ h4 {
   display: flex;
   justify-content: center;
   flex-direction: row;
+  align-items: center;
 }
 
 canvas {
@@ -133,5 +134,17 @@ footer {
   }
   .detect-and-preview-container {
     width: 100%;
+  }
+  #scanBtn,
+  #solveBtn,
+  #rotateBtn,
+  #restartBtn,
+  #saveBtn,
+  #deleteBtn {
+    padding: 10px 14px;
+    font-size: 18px;
+    margin: 5px;
+    min-width: 150px;
+    font-weight: 600;
   }
 }
