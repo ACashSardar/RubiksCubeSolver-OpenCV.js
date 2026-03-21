@@ -1,3 +1,7 @@
+// Index:            0      1      2      3      4      5
+// Our order:        F1-F9, R1-R9, B1-B9, L1-L9, U1-U9, D1-D9
+// Kociemba order:   U1-U9, R1-R9, F1-F9, D1-D9, L1-L9, B1-B9
+
 /**
  * Validates a Rubik's Cube state for Kociemba solver input.
  * Face order: 0=F, 1=R, 2=B, 3=L, 4=U, 5=D

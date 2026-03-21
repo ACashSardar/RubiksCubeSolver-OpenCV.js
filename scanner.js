@@ -245,16 +245,10 @@ restartBtn.onclick = () => {
 };
 
 solveBtn.onclick = async () => {
+  if (listOfFaces.length < 6) return;
   stepsToPerformContainer.innerHTML =
     "<h2>🧠🤓 Hold on, The Rubik's Cube Solver is thinking...</h2>";
   await new Promise((res) => setTimeout(res, 100));
-
-  if (listOfFaces.length < 6) return;
-
-  // if (!KociembaValidator(listOfFaces)) {
-  //   stepsToPerformContainer.innerHTML = `<h2>INVALID CUBE INPUT</h2>`;
-  //   return;
-  // }
 
   let scrambledFaces = [];
   for (let fi = 0; fi < 6; fi++) {
@@ -262,6 +256,13 @@ solveBtn.onclick = async () => {
     let mat = convert1Dto2D(arr);
     scrambledFaces.push(mat);
   }
+
+  let status = validateFaces(scrambledFaces);
+  if (!status) {
+    stepsToPerformContainer.innerHTML = `<h2>INVALID CUBE INPUT</h2>`;
+    return;
+  }
+
   let cube = new Cube();
   cube.resetCube();
   cube.scramble(scrambledFaces);
@@ -277,31 +278,20 @@ solveBtn.onclick = async () => {
 
 onOpenCvReady();
 
-function KociembaValidator(listOfFaces) {
-  let cubeAsString = "";
-  // Index:            0      1      2      3      4      5
-  // Our order:        F1-F9, R1-R9, B1-B9, L1-L9, U1-U9, D1-D9
-  // Kociemba order:   U1-U9, R1-R9, F1-F9, D1-D9, L1-L9, B1-B9
-  let idxOrderForKociemba = [4, 1, 0, 5, 3, 2];
-  // for (let i = 0; i < 6; i++) {
-  //   let faceAsArray = listOfFaces[idxOrderForKociemba[i]];
-  //   for (let item of faceAsArray) cubeAsString += item.cubeCode;
-  // }
-  cubeAsString = "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB";
-  try {
-    const myCube = cubeJs.fromString(cubeAsString);
-    myCube.initSolver();
-    let status = myCube.solve();
-    return true;
-  } catch (e) {
-    console.log("INVALID CUBE", e);
-
-    return false;
+function validateFaces(arr) {
+  let colorMap = new Map();
+  let centersSet = new Set();
+  for (let mat of arr) {
+    for (let row of mat) {
+      for (let elem of row) {
+        colorMap.set(elem, colorMap.has(elem) ? colorMap.get(elem) + 1 : 1);
+      }
+    }
+    centersSet.add(mat[1][1]);
   }
-  return true;
+  if (colorMap.size != 6) return false;
+  for (let [key, val] of colorMap) {
+    if (val != 9) return false;
+  }
+  return centersSet.size == 6;
 }
-
-// // GGGOOOGGGRRRGGGRRRBBBRRRBBBOOOBBBOOOWWWWWWWWWYYYYYYYYY
-// // OOWOORGRRGBYWRYRRORWYGGRYGGYBGYYBBYOBOWWBGWOBBWOGWYWBO
-// // WWWWWWWWWRRRGGGRRRGGGOOOGGGYYYYYYYYYOOOBBBOOOBBBRRRBBB
-// // UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB
